@@ -1,5 +1,5 @@
 # Apple Rule-Set for Surge
-# Usage: RULE-SET,https://blankmagic.github.io/Surge/rule/apple.list,DIRECT
+# Usage: RULE-SET,https://blankmagic.github.io/Surge/rule/Apple.list,DIRECT
 
 # Apple Domains & Keywords
 DOMAIN,buy.itunes.apple.com
