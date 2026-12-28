@@ -1,19 +1,20 @@
-<div align="center">
+![header](https://capsule-render.vercel.app/api?type=waving&color=gradient&height=260&section=header&text=Surge&fontSize=90&animation=fadeIn&fontAlignY=38&desc=Personal%20Surge%20config%20and%20rulesets&descAlignY=58&descAlign=62)
 
-# Surge <img src="https://raw.githubusercontent.com/blankmagic/blankmagic/main/IMG/github-hi.gif" width="28px" alt="hi">
+<div align="center" markdown="1">
 
-**个人自用的 Surge 配置与规则集**
+![Typing](https://readme-typing-svg.demolab.com?font=Fira+Code&size=34&duration=3000&pause=1000&color=2E9CCA&center=true&vCenter=true&width=700&lines=A+living+Surge+configuration)
 
-*Surge is a networking toolbox for iOS and macOS.*
+</div>
 
-[![Stars](https://img.shields.io/github/stars/blankmagic/Surge?style=flat-square&logo=github)](https://github.com/blankmagic/Surge/stargazers)
-[![Forks](https://img.shields.io/github/forks/blankmagic/Surge?style=flat-square&logo=github)](https://github.com/blankmagic/Surge/network/members)
-[![Last Commit](https://img.shields.io/github/last-commit/blankmagic/Surge?style=flat-square&logo=github)](https://github.com/blankmagic/Surge/commits/main)
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](http://creativecommons.org/licenses/by-nc-sa/4.0/)
+<div align="center" markdown="1">
 
-📖 [理解 Surge](https://manual.nssurge.com/book/understanding-surge/cn/) · 💬 [Telegram 频道](https://t.me/Surge_classroom)
+[![Stars](https://img.shields.io/github/stars/blankmagic/Surge)](https://github.com/blankmagic/Surge/stargazers)
+![Visitors](https://visitor-badge.laobi.icu/badge?page_id=blankmagic.Surge)
+[![Forks](https://img.shields.io/github/forks/blankmagic/Surge)](https://github.com/blankmagic/Surge/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/blankmagic/Surge)](https://github.com/blankmagic/Surge/commits/main)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](http://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-> ⚠️ **For personal use only.** 使用前请先阅读 Surge 官方中文指引，配置中的订阅地址与密钥需替换为自己的。
+[配置文件](#-配置文件) · [规则集](#-规则集) · [官方资源](#-surge-官方资源) · [特别感谢](#-特别感谢)
 
 </div>
 
@@ -28,6 +29,14 @@ https://blankmagic.github.io/Surge/Profile.conf
 ```
 
 配置包含地区智能组（香港 / 日本 / 美国 / 新加坡 / 台湾 / 韩国）、AI / Netflix / Twitter / Telegram / Apple 等应用分流组、广告拦截与国内直连规则。
+
+> ⚠️ **使用前替换两处占位符**：将 `Sub-url` 组 `policy-path` 后的「订阅地址」换成你自己的机场订阅链接；将 `http-api` 与 `external-controller-access` 的 `STRONG_PASSWORD` 换成随机长密码。
+
+**常见问题**
+
+- **某个国内 App 报错/无法登录**：多为银行、政务类 App 检测代理，可将其域名加入 `skip-proxy`
+- **AI 服务提示地区不支持**：检查 AI 策略组节点地区，并关闭 iCloud 私密中继
+- **更新配置**：在 Surge 中对配置下拉刷新，或等待自动更新
 
 ## 🧩 规则集
 
@@ -46,44 +55,23 @@ RULE-SET,https://blankmagic.github.io/Surge/rule/AI.list,AI
 | [Telegram.list](https://blankmagic.github.io/Surge/rule/Telegram.list) | Telegram |
 | [Twitter.list](https://blankmagic.github.io/Surge/rule/Twitter.list) | Twitter / X |
 | [NRC.list](https://blankmagic.github.io/Surge/rule/NRC.list) | Nike Run Club |
-| [amemv.list](https://blankmagic.github.io/Surge/rule/amemv.list) | 抖音 |
 | [blocked.list](https://blankmagic.github.io/Surge/rule/blocked.list) | 被墙域名（走代理） |
 | [domestic.list](https://blankmagic.github.io/Surge/rule/domestic.list) | 国内域名（直连） |
 | [lan.list](https://blankmagic.github.io/Surge/rule/lan.list) | 局域网 / 本地 |
 | [privacy.list](https://blankmagic.github.io/Surge/rule/privacy.list) | 隐私保护 / 遥测拦截 |
 
-## 📝 说明
-
-### 关于 IPv6
-
-默认不开启 IPv6。如需开启，可在「更多设置」中打开「IPv6 支持」，或在文本配置中将 `ipv6 = false` 改为 `ipv6 = true`。
-
-### 关于 DNS
-
-- 配置默认使用公共 DNS（223.5.5.5、223.6.6.6、119.29.29.29）并开启加密 DNS（DoH），传统 DNS 仅用于连通性测试与解析 DoH 主机名。
-  > 如部分运营商劫持到反诈页面（据目前反馈它们没有抢答公共 DNS），可以在「DNS 设置」中选择「使用自定义 DNS 服务器」；若所用网络没有 DNS 劫持问题，也可在文本配置的 `dns-server =` 中加入 `system` 使用系统 DNS。
-- 不建议使用海外 DNS（包括 119.28.28.28）：如 `1.1.1.1` 解析哔哩哔哩返回的是香港 CDN，此时再指定规则直连没有意义。
-- 非必要不建议使用 DoH。
-  > 「必要」指的是如中国移动这种抢答公共 DNS 的运营商。
 
 ## 🔗 Surge 官方资源
 
-<details>
-<summary>展开查看</summary>
-
-Official Surge documentation, technical details, and guidelines.
-
-- [Website](https://nssurge.com/)
-- [Manual](http://manual.nssurge.com/)
-- [Understanding Surge](https://manual.nssurge.com/book/understanding-surge/cn/)
-- [FAQ](https://nssurge.com/support)
-- [Community](https://community.nssurge.com/)
-
-</details>
+- [官方网站](https://nssurge.com/)
+- [官方手册](http://manual.nssurge.com/)
+- [理解 Surge](https://manual.nssurge.com/book/understanding-surge/cn/)
+- [常见问题](https://nssurge.com/support)
+- [官方社区](https://community.nssurge.com/)
 
 ## 🙏 特别感谢
 
-<details>
+<details markdown="1">
 <summary>作者名单</summary>
 
 - [DivineEngine](https://github.com/DivineEngine/Profiles/tree/master/Surge)
@@ -98,10 +86,23 @@ Official Surge documentation, technical details, and guidelines.
 
 ---
 
-<div align="center">
+## ⭐ Star History
+
+<div align="center" markdown="1">
+
+[![Star History](https://api.star-history.com/svg?repos=blankmagic/Surge&type=Date)](https://star-history.com/#blankmagic/Surge&Date)
+
+</div>
+
+
+---
+
+<div align="center" markdown="1">
 
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/80x15.png" /></a>
 
 This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.
 
 </div>
+
+![footer](https://capsule-render.vercel.app/api?type=waving&color=gradient&height=120&section=footer)
