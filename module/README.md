@@ -1,9 +1,33 @@
-# 使用教程（Surge for iOS）
-* 开启 HTTP Rewrite, MitM, Scripting 开关
-* 配置 MitM 证书
-  * 点击「MitM」下方的「配置根证书」
-  * 如果你的机场提供了 Surge 托管服务，那么很大概率你将会看到一个已经生成好的证书，如果你没有看到，请点击按钮「生成新的 CA 证书」
-  * 点击「安装证书」，遵循 Surge 提示操作（你会下载并安装一个配置文件，随后在 iOS 系统设置的关于界面最下方选择信任刚刚安装的证书）
-  * 如果你刚刚的配置文件已经附带了生成好的证书，那么在你完成安装后回到 Surge 界面点击左上角的「取消」即可（你的证书已经配置好了），如果你是刚刚自己生成的证书，请点击右上角「完成」保存
-* 安装模块
-  * 点击「模块卡片」下方的「模块」按钮，点击「安装新模块...」按钮，粘贴以你需要的模块「.sgmodule 文件的 GitHub raw 链接」，确认安装后确保刚刚安装的模块左侧有对勾代表模块已经启用，点击右上角「完成」确认即可。
+<div align="center" markdown="1">
+
+# 🧩 Surge Modules
+
+个人自用的 Surge 模块合集
+
+</div>
+
+---
+
+## 📦 模块列表
+
+| 模块 | 分类 | 说明 | 引用地址 |
+| --- | --- | --- | --- |
+| Capture | 工具 | 指定域名 MITM 解密抓包 | https://blankmagic.github.io/Surge/module/Capture.sgmodule |
+| DNS Panel | 工具 | DNS 解析面板，对比阿里与 Cloudflare 解析结果 | https://blankmagic.github.io/Surge/module/DNS-Panel.sgmodule |
+| GitHub Private | GitHub 私有仓库 | 为 raw/gist 请求添加 GitHub Token，引用私有文件 | https://blankmagic.github.io/Surge/module/GitHub-Private.sgmodule |
+| Hide VPN Icon | 工具 | 隐藏状态栏中的 VPN 图标 | https://blankmagic.github.io/Surge/module/Hide-VPN-Icon.sgmodule |
+| 网络IP信息 | 网络 | 网络 IP 信息面板 | https://blankmagic.github.io/Surge/module/IPInfo-Panel.sgmodule |
+| Network Notify | 工具 | 网络变化通知，显示本地 IP 与 DNS | https://blankmagic.github.io/Surge/module/Network-Notify.sgmodule |
+| QUIC Allow | 工具 | 临时放行 QUIC，排查 App 加载失败 | https://blankmagic.github.io/Surge/module/QUIC-Allow.sgmodule |
+| Streaming Check | 工具 | 流媒体解锁面板，检测 Netflix、Disney+、YouTube 出口地区 | https://blankmagic.github.io/Surge/module/Streaming-Check.sgmodule |
+| Sub Usage | 工具 | 订阅流量提醒，剩余不足时弹通知 | https://blankmagic.github.io/Surge/module/Sub-Usage.sgmodule |
+| Surge MCP LAN | MCP | MCP 服务器（局域网），供电脑客户端连接 | https://blankmagic.github.io/Surge/module/Surge-MCP-LAN.sgmodule |
+| Surge MCP Local | MCP | MCP 服务器（仅本机），供手机客户端连接 | https://blankmagic.github.io/Surge/module/Surge-MCP-Local.sgmodule |
+| Verbose Log | 工具 | 开启详细日志，排查问题用 | https://blankmagic.github.io/Surge/module/Verbose-Log.sgmodule |
+
+
+## 📥 安装方法
+
+在 Surge 中打开「模块」，点击「安装新模块」，粘贴引用地址即可。带参数的模块启用时按提示填写。
+
+> Surge MCP Local 与 Surge MCP LAN 不要同时开启（端口冲突）；QUIC Allow、Verbose Log、Capture 平时请关闭，用时再开。

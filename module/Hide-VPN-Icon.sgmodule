@@ -1,5 +1,7 @@
 #!name=Hide VPN Icon
+#!category=工具
 #!desc=隐藏状态栏中的 VPN 图标
+#!url=https://blankmagic.github.io/Surge/module/Hide-VPN-Icon.sgmodule
 
 [General]
-hide-vpn-icon=true
+hide-vpn-icon = true
